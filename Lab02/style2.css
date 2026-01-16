@@ -1,0 +1,65 @@
+body {
+    background-color: lightgray;
+}
+
+div {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: white
+}
+
+input {
+    border-radius: 5px;
+    width: 100%;    
+}
+
+textarea {
+    border-radius: 5px;
+    width: 100%;
+}
+
+.red-text {
+    color: red;
+}
+
+.blue-btn {
+    background-color: rgb(0, 145, 255);
+    border-radius: 10px;    
+    padding: 10px;
+    color: white;
+    border: none;
+}
+
+.green-btn {
+    background-color: green;
+    border-radius: 10px;    
+    width: 100%;
+    padding: 10px;
+    color: white;
+    border: none;
+}
+
+.green-text {
+    color: green;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: rgb(0, 145, 255);
+    color: white;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: rgb(180, 249, 255);
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgb(220, 220, 220);
+}
+
