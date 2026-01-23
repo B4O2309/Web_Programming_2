@@ -1,0 +1,43 @@
+.row-line{
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+
+.blue-bg {
+    border-radius: 20px;
+    margin: 20px;
+    padding: 10px;
+    background-color: #30364F;
+}
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  margin: 20px;
+  background-color: #F0F0DB;
+  color: #E1D9BC;
+}
+
+button {
+    border-radius: 10px;
+    margin: 10px;
+    padding: 10px;
+    background: #ACBAC4;
+}
+
+button:hover {
+    background: white;
+    border-color: #ACBAC4;
+    cursor: pointer;
+}
+
+input {
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
+    background: white;
+}
+
+.reset-button {
+    background: lightcoral;
+}

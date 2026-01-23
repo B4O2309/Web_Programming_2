@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lab03 - Javascript Introduction</title>
+</head>
+<body>
+    <div class="blue-bg">
+        <h1>Calculator</h1>
+        <h2>Press any button to perform a calculation</h2>
+        <label id="labelInput1" for="input1">Input 1: </label>
+        <div class="row-line">
+            <input type="text" id="input1" name="input1">
+            <p id="result"></p>
+        </div>
+        <br>
+
+        <label id="labelInput2" for="input2">Input 2: </label>
+        <div class="row-line">
+            <input type="text" id="input2" name="input2">
+            <button class="reset-button" onclick="reset()">Reset</button>
+        </div>
+        <br><br>
+
+        <button onclick="calcArea()">Calculate Area</button>
+        <button onclick="calcPerimeter()">Calculate Perimeter</button>
+        <button onclick="calcAverage()">Calculate Average</button>
+        <br><br>
+
+        <button onclick="calcBMI()">Calculate BMI</button>
+        <button onclick="calcTotalMin()">Calculate Total Minutes</button>
+        <button onclick="findMaxValue()">Find Maximum Value</button>
+        <br><br>
+    </div>
+
+    <script>
+        function reset() {
+            document.getElementById("input1").value = "";
+            document.getElementById("labelInput1").innerHTML = "Input 1:";
+            document.getElementById("input2").value = "";
+            document.getElementById("labelInput2").innerHTML = "Input 2:";
+            document.getElementById("result").innerHTML = "";
+        }
+
+        function calcArea() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Height and Width to calculate Area.");
+                return;
+            }
+            document.getElementById("labelInput1").innerHTML = "Height:";
+            document.getElementById("labelInput2").innerHTML = "Width:";
+            let area = document.getElementById("input1").value * document.getElementById("input2").value;
+            document.getElementById("result").innerText = "Result Area is " + area;
+        }
+
+        function calcPerimeter() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Height and Width to calculate Perimeter.");
+                return;
+            }
+            document.getElementById("labelInput1").innerHTML = "Height:";
+            document.getElementById("labelInput2").innerHTML = "Width:";
+            let perimeter = document.getElementById("input1").value * 2 + document.getElementById("input2").value * 2;
+            document.getElementById("result").innerText = "Result Perimeter is " + perimeter;
+        }
+
+        function calcAverage() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Number 1 and Number 2 to calculate Average.");
+                return;
+            }
+            document.getElementById("labelInput1").innerHTML = "Number 1:";
+            document.getElementById("labelInput2").innerHTML = "Number 2:";
+            let avg = (parseFloat(document.getElementById("input1").value) + parseFloat(document.getElementById("input2").value)) / 2;
+            document.getElementById("result").innerHTML = "Result Average is " + avg;
+        }
+
+        function calcBMI() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Weight and Height to calculate BMI.");
+                return;
+            }
+            document.getElementById("labelInput1").innerHTML = "Weight (kg):";
+            document.getElementById("labelInput2").innerHTML = "Height (m):";
+            let bmi = parseFloat(document.getElementById("input1").value) / (parseFloat(document.getElementById("input2").value) * parseFloat(document.getElementById("input2").value));
+            if (bmi < 18.5) {
+                document.getElementById("result").innerHTML = "Result BMI is " + bmi.toFixed(2) + " (Underweight)";
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                document.getElementById("result").innerHTML = "Result BMI is " + bmi.toFixed(2) + " (Normal weight)";
+            } else if (bmi >= 25 && bmi < 29.9) {
+                document.getElementById("result").innerHTML = "Result BMI is " + bmi.toFixed(2) + " (Overweight)";
+            } else {
+                document.getElementById("result").innerHTML = "Result BMI is " + bmi.toFixed(2) + " (Obesity)";
+            }
+        }
+
+        function calcTotalMin() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Hours and Minutes to calculate Total Minutes.");
+                return;
+            }
+                document.getElementById("labelInput1").innerHTML = "Hours:";
+                document.getElementById("labelInput2").innerHTML = "Minutes:";
+                let totalMin = parseInt(document.getElementById("input1").value) * 60 + parseInt(document.getElementById("input2").value);
+                document.getElementById("result").innerHTML = "Result Total Minutes is " + totalMin + " minutes";
+        }
+
+        function findMaxValue() {
+            if (document.getElementById("input1").value === "" || document.getElementById("input2").value === "") {
+                alert("Please enter both Value 1 and Value 2 to find Maximum Value.");
+                return;
+            }
+            document.getElementById("labelInput1").innerHTML = "Value 1:";
+            document.getElementById("labelInput2").innerHTML = "Value 2:";
+            let maxValue = Math.max(parseFloat(document.getElementById("input1").value), parseFloat(document.getElementById("input2").value));
+            document.getElementById("result").innerHTML = "Result Maximum Value is " + maxValue;
+        }
+    </script>
+</body>
+</html>
